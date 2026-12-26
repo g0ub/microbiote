@@ -1196,8 +1196,8 @@ const GOATCOUNTER_PATH = '/microbiote/';
 // ===== Base de données des résultats collectifs (Supabase) =====
 // Laisser vide = mode démonstration (données fictives).
 // Mise en place : voir supabase/LISEZMOI.md
-const SUPABASE_URL = '';   // ex. 'https://abcdefghij.supabase.co'
-const SUPABASE_KEY = '';   // clé publique « anon » ou « publishable » (jamais la clé secrète / service_role)
+const SUPABASE_URL = 'https://bwmciffeqzlgxtqvcfpg.supabase.co';   // ex. 'https://abcdefghij.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_VsxX5g7_XHXzUpLUn9JoTA_S_oUYfNW';   // clé publique « anon » ou « publishable » (jamais la clé secrète / service_role)
 
 // ---------- traductions anglaises des textes statiques (clé = data-i18n) ----------
 const I18N_EN = {
@@ -3606,6 +3606,7 @@ const BDRAW = [
   const msg = m => { $('#send-err').textContent = L2(m); };
   $('#send-db').addEventListener('click', async () => {
     if (!last) return;
+    { $('#send-err').innerHTML = T("Page de test : votre réponse n'est pas enregistrée. Pour participer, rendez-vous sur <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>.", "Test page: your answer is not saved. To take part, go to <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>.", "Pagina di prova: la tua risposta non viene salvata. Per partecipare, vai su <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>.", "Página de prueba: tu respuesta no se guarda. Para participar, ve a <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>.", "Testseite: Ihre Antwort wird nicht gespeichert. Zum Mitmachen gehen Sie bitte auf <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>.", "Δοκιμαστική σελίδα: η απάντησή σου δεν αποθηκεύεται. Για να συμμετάσχεις, πήγαινε στο <a href=\"https://g0ub.github.io/microbiote/\" style=\"color:inherit\">g0ub.github.io/microbiote</a>."); return; } // PAGE DE TEST : envoi bloqué
     if (!$('#consent').checked) return msg(['Cochez la case de consentement pour partager vos réponses.', 'Tick the consent box to share your answers.']);
     if (!COLLECTIF.actif) return msg(['La base de données n\'est pas encore configurée : téléchargez le CSV ou copiez le résumé.', 'The database is not set up yet: download the CSV or copy the summary.']);
     if (COLLECTIF.dejaEnvoye()) return msg(['Vous avez déjà partagé un résultat aujourd\'hui depuis cet appareil. Merci !', 'You have already shared a result today from this device. Thank you!']);
@@ -3759,6 +3760,7 @@ const COLLECTIF = (() => {
     actif,
     dejaEnvoye: () => { try { return localStorage.getItem(LS) === today(); } catch (e) { return false; } },
     async envoyer(ligne) {
+      throw new Error('page de test : envoi bloqué');
       await api('transit_responses', ligne, { Prefer: 'return=minimal' });
       try { localStorage.setItem(LS, today()); } catch (e) {}
       await charger(); await chargerRang();
